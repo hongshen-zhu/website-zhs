@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>宾客回执簿 · 春日婚礼来信</title>
+<link rel="stylesheet" href="./admin.css">
+<script src="./admin.js" defer></script>
+</head>
+<body>
+<main class="wedding-admin">
+<header class="admin-head"><a class="admin-return" href="/wedding/">返回邀请函</a><span class="admin-date">2027 · 02 · 28</span></header>
+<h1>宾客回执簿</h1>
+<form id="login" method="post" class="admin-notice">
+  <label for="admin-user">管理员账号</label><input id="admin-user" name="username" autocomplete="username" maxlength="80" value="admin" required spellcheck="false" autocapitalize="off">
+  <label for="admin-password">密码</label><input id="admin-password" name="password" type="password" maxlength="256" autocomplete="current-password" required>
+  <button class="admin-action" type="submit">查看回执</button>
+</form>
+<noscript><p>请启用 JavaScript 后登录新人后台。</p></noscript>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="dashboard" hidden>
+  <div class="admin-intro"><p id="responses"></p><div class="actions"><button id="refresh" class="admin-refresh">刷新回执</button><button id="logout" class="admin-refresh">退出后台</button></div></div>
+  <div class="admin-stats" aria-label="各活动出席人数（含同行宾客）">
+    <div><span>婚前派对</span><p><strong id="party">0</strong> 人</p></div>
+    <div><span>结婚仪式</span><p><strong id="ceremony">0</strong> 人</p></div>
+    <div><span>简单午宴</span><p><strong id="lunch">0</strong> 人</p></div>
+  </div>
+  <p class="admin-hint">每场人数含同行宾客。</p>
+  <section class="admin-records">
+    <div class="admin-toolbar"><h2>回执明细</h2><label>查看场次<select id="event"><option value="">全部活动</option><option value="party">婚前派对</option><option value="ceremony">结婚仪式</option><option value="lunch">简单午宴</option></select></label></div>
+    <div id="rows" class="admin-list"></div>
+    <nav id="pages" aria-label="回执翻页" class="admin-pages" hidden><button id="previous">上一页</button><span id="position"></span><button id="next">下一页</button></nav>
+  </section>
+</div>
+</main>
+</body>
+</html>

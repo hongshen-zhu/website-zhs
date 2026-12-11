@@ -1,0 +1,76 @@
+body:has(.wedding-admin) {
+  margin: 0;
+  background: #f9f3e6;
+  color: #294333;
+}
+.wedding-admin {
+  --ink: #294333;
+  --sub: #586454;
+  --rule: #c2b69c;
+  --paper: #fffbee;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  max-width: 64rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+.wedding-admin * { box-sizing: border-box; }
+.wedding-admin .admin-head, .wedding-admin .admin-intro, .wedding-admin .admin-toolbar, .wedding-admin .admin-pages {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+}
+.wedding-admin .admin-head {
+  border-bottom: 3px double var(--rule);
+  padding-bottom: 1rem;
+}
+.wedding-admin h1, .wedding-admin h2, .wedding-admin h3 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  color: var(--ink);
+}
+.wedding-admin h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.25; margin: 1.8rem 0 1rem; font-weight: 700; }
+.wedding-admin h2 { font-size: 1.65rem; margin: 0; font-weight: 700; }
+.wedding-admin h3 { font-size: 1.3rem; margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.wedding-admin p { margin: 0; line-height: 1.7; }
+.wedding-admin a, .wedding-admin button { color: var(--ink); font: inherit; cursor: pointer; }
+.wedding-admin :focus-visible { outline: 3px solid #9c4536; outline-offset: 3px; }
+.wedding-admin .admin-return { text-underline-offset: 4px; text-decoration: underline; }
+.wedding-admin .admin-date { font-family: ui-monospace, monospace; color: var(--sub); }
+.wedding-admin .admin-action, .wedding-admin .admin-refresh, .wedding-admin .admin-pages button {
+  display: inline-block; font-size: 1rem;
+  border: 1px solid #59704f; min-height: 44px; background: var(--paper);
+  padding: .6rem 1rem; line-height: 1.4; text-decoration: none;
+}
+.wedding-admin .admin-action { margin-top: 1rem; color: #fffbee; background: #355b44; }
+.wedding-admin .admin-intro { margin: 0 0 1.4rem; }
+.wedding-admin .admin-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 2px solid var(--ink); background: var(--paper); }
+.wedding-admin .admin-stats > div { padding: clamp(.45rem,2vw,1.5rem); }
+.wedding-admin .admin-stats > div + div { border-left: 1px solid var(--rule); }
+.wedding-admin .admin-stats span { font-size: 1rem; }
+.wedding-admin .admin-stats strong { font: 700 clamp(1.75rem,4vw,2.8rem) Georgia, serif; }
+.wedding-admin .admin-hint { margin-top: .5rem; font-size: .9rem; color: var(--sub); }
+.wedding-admin .admin-records { border-top: 3px double var(--rule); margin-top: 2rem; padding-top: 1.25rem; }
+.wedding-admin .admin-toolbar label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.wedding-admin select { appearance: none; min-height: 44px; font: inherit; border: 1px solid #918972; border-radius: 0; padding: .45rem 2rem .45rem .65rem; color: var(--ink); background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='m1 1 3.5 3.5L8 1' fill='none' stroke='%23294333' stroke-width='1.5'/%3E%3C/svg%3E") right .7rem center no-repeat; }
+.wedding-admin .admin-list { margin-top: 1rem; }
+.wedding-admin article {
+  display: grid; grid-template-columns: 1fr 1.7fr 1.7fr; align-items: start; gap: 1rem;
+  padding: 1.15rem .1rem; border-bottom: 1px solid var(--rule);
+}
+.wedding-admin .admin-events { overflow-wrap: anywhere; }
+.wedding-admin dl, .wedding-admin dd { margin: 0; }
+.wedding-admin dl > div { display: grid; grid-template-columns: 4.3em 1fr; line-height: 1.7; }
+.wedding-admin dt { font-size: .9rem; color: var(--sub); }
+.wedding-admin dd { overflow-wrap: anywhere; }
+.wedding-admin .admin-notice, .wedding-admin .admin-empty { padding: 1.5rem; margin-top: 1.25rem; border: 1px solid var(--rule); background: var(--paper); }
+.wedding-admin .admin-pages { margin-top: 1rem; }
+.wedding-admin button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 42rem) {
+  .wedding-admin article { grid-template-columns: 1fr; gap: .4rem; }
+  .wedding-admin .admin-stats div { text-align: center; padding: .8rem .2rem; }
+}
+.wedding-admin [hidden] { display: none !important; }
+.wedding-admin, .wedding-admin * { box-sizing: border-box; }
+.wedding-admin #login { display: grid; align-items: start; justify-items: start; gap: .6rem; max-width: 28rem; }
+.wedding-admin #login label[for="admin-password"] { margin-top: .5rem; }
+.wedding-admin input { width: 100%; font: inherit; min-height: 44px; padding: .5rem .75rem; background: #fffef5; color: var(--ink); border: 1px solid #918972; }
+.wedding-admin #status:not(:empty) { margin: 1rem 0; }
+.wedding-admin .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
