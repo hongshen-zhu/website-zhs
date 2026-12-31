@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>宾客回执簿 · 春日婚礼来信</title>
-<link rel="stylesheet" href="./admin.css">
-<script src="./admin.js" defer></script>
+<link rel="stylesheet" href="./admin.css?v=2">
+<script src="./admin.js?v=2" defer></script>
 </head>
 <body>
 <main class="wedding-admin">
@@ -26,13 +26,22 @@
     <div><span>结婚仪式</span><p><strong id="ceremony">0</strong> 人</p></div>
     <div><span>简单午宴</span><p><strong id="lunch">0</strong> 人</p></div>
   </div>
-  <p class="admin-hint">每场人数含同行宾客。</p>
+  <p class="admin-hint">每场人数含同行宾客。提交时间为香港时间。</p>
   <section class="admin-records">
     <div class="admin-toolbar"><h2>回执明细</h2><label>查看场次<select id="event"><option value="">全部活动</option><option value="party">婚前派对</option><option value="ceremony">结婚仪式</option><option value="lunch">简单午宴</option></select></label></div>
     <div id="rows" class="admin-list"></div>
     <nav id="pages" aria-label="回执翻页" class="admin-pages" hidden><button id="previous">上一页</button><span id="position"></span><button id="next">下一页</button></nav>
   </section>
 </div>
+<dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-details delete-warning">
+  <h2 id="delete-title">删除这份回执？</h2>
+  <div id="delete-details"></div>
+  <p id="delete-warning">将删除整份回执，包括所有场次和同行宾客。删除后无法恢复。</p>
+  <div class="actions">
+    <button class="admin-refresh" type="button" id="cancel-delete" autofocus>取消</button>
+    <button class="admin-refresh" type="button" id="confirm-delete">确认删除</button>
+  </div>
+</dialog>
 </main>
 </body>
 </html>

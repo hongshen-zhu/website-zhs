@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { eventIds, parseRsvp } from "./rsvp-data.mjs";
+import { eventIds, parseRsvp, requestIdPattern } from "./rsvp-data.mjs";
 
 const prefix = "responses/";
 const pageSize = 30;
@@ -78,12 +78,16 @@ async function storeOnce(store, row, importing) {
   return false;
 }
 
+function validTimestamp(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$/.test(value)
+    && Number.isFinite(Date.parse(value));
+}
+
 function normalizeSource(row) {
   if (!row || typeof row !== "object" || ![...eventIds,"plus_one"].every(k => [0,1].includes(row[k]))) {
     throw new InputError("导入的出席记录格式有误。");
   }
-  if (typeof row.created_at !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$/.test(row.created_at)
-      || !Number.isFinite(Date.parse(row.created_at))) throw new InputError("导入的回执时间有误。");
+  if (!validTimestamp(row.created_at)) throw new InputError("导入的回执时间有误。");
   return rowFrom({
     requestId: row.request_id, name: row.name, events: eventIds.filter(k => row[k]),
     plusOne: row.plus_one === 1, guestName: row.guest_name, origin: row.origin,
@@ -129,6 +133,21 @@ export async function serveWedding(request, openStore) {
     }
     if (pathname === "/wedding/api/admin/responses" && request.method === "GET") {
       return json(await readAdmin(openStore(), url));
+    }
+    if (pathname === "/wedding/api/admin/responses" && request.method === "DELETE") {
+      const body = await readJson(request, 512);
+      if (typeof body?.request_id !== "string" || !requestIdPattern.test(body.request_id) || !validTimestamp(body.created_at)) {
+        throw new InputError("回执编号或提交时间有误。");
+      }
+      const store = openStore();
+      const key = prefix + body.request_id.toLowerCase();
+      const row = await store.get(key, {type: "json"});
+      if (!row) return json({ok: true, deleted: false});
+      if (row.request_id !== body.request_id.toLowerCase() || row.created_at !== body.created_at) {
+        throw new InputError("这份回执已有变化，请刷新后重新核对。", 409);
+      }
+      await store.delete(key);
+      return json({ok: true, deleted: true});
     }
     if (pathname === "/wedding/api/admin/import" && request.method === "POST") {
       const body = await readJson(request, 32768);

@@ -41,5 +41,6 @@ function parseRsvp(input) {
 export {
   eventIds,
   eventNames,
+  uuid as requestIdPattern,
   parseRsvp
 };
